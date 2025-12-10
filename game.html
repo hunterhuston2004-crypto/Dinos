@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Ancient Serpent Dino Game</title>
+  <style>
+    body {
+      background: #2b2415;
+      color: #e7d9b1;
+      margin: 0;
+      overflow: hidden;
+      font-family: 'Georgia', serif;
+    }
+
+    h1 {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 2.4em;
+      letter-spacing: 2px;
+      color: #d6c48d;
+      text-shadow: 0 0 10px #8a7947;
+    }
+
+    #score {
+      text-align: center;
+      font-size: 1.2em;
+      margin-bottom: 10px;
+    }
+
+    #gameCanvas {
+      display: block;
+      margin: 10px auto;
+      background: #3a311b;
+      border: 4px solid #a18a52;
+      box-shadow: 0 0 25px rgba(150,130,70,0.4);
+    }
+  </style>
+</head>
+<body>
+  <h1>ANCIENT SERPENT</h1>
+  <div id="score">Score: 0</div>
+  <canvas id="gameCanvas" width="600" height="600"></canvas>
+
+  <script>
+    const canvas = document.getElementById("gameCanvas");
+    const ctx = canvas.getContext("2d");
+    const scoreText = document.getElementById("score");
+
+    const grid = 20;
+
+    let snake = [{ x: 10, y: 10 }];
+    let dx = 1;
+    let dy = 0;
+    let score = 0;
+    let gameOver = false;
+
+    let food = {
+      x: Math.floor(Math.random() * (canvas.width / grid)),
+      y: Math.floor(Math.random() * (canvas.height / grid))
+    };
+
+    // Ancient apple appearance
+    function drawFood() {
+      ctx.fillStyle = "#c03b1a"; // earthy apple red
+      ctx.beginPath();
+      ctx.arc(food.x * grid + grid/2, food.y * grid + grid/2, grid/2.3, 0, Math.PI * 2);
+      ctx.fill();
+
+      // stem
+      ctx.fillStyle = "#3b2a14";
+      ctx.fillRect(food.x * grid + grid/2 - 2, food.y * grid + 3, 4, 6);
+    }
+
+    // Asteroids
+    const asteroids = [];
+    function spawnAsteroid() {
+      asteroids.push({
+        x: Math.floor(Math.random() * (canvas.width / grid)),
+        y: -1,
+        speed: 0.1 + Math.random() * 0.3
+      });
+    }
+    function drawGameOver(){
+      ctx.fillStyle = "rgba(0,0,0,0.7)";
+      ctx.fillRect(0,0,canvas.width,canvas.height);
+      ctx.fillStyle = "#e8d8a3";
+      ctx.font = "48px Georgia";
+      ctx.fillText("GAME OVER", canvas.width/2 - 140, canvas.height/2 - 20);
+      ctx.fillStyle = "#d6c48d";
+      ctx.font = "28px Georgia";
+      ctx.fillText("Click to Try Again", canvas.width/2 - 150, canvas.height/2 + 40);
+    }
+
+    canvas.addEventListener('click', function(){ if(gameOver) document.location.reload(); });
+
+    setInterval(spawnAsteroid, 1500);
+
+    function drawAsteroids() {
+      ctx.fillStyle = "#b9a779";
+      asteroids.forEach(a => {
+        ctx.beginPath();
+        ctx.arc(a.x * grid + grid/2, a.y * grid + grid/2, grid/2, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
+
+    function updateAsteroids() {
+      for (let a of asteroids) {
+        a.y += a.speed;
+      }
+    }
+
+    // Ancient serpent body segment
+    function drawDinoSegment(x, y) {
+      ctx.fillStyle = "#8a7b52";
+      ctx.beginPath();
+      ctx.roundRect(x * grid, y * grid, grid, grid, 4);
+      ctx.fill();
+
+      ctx.strokeStyle = "#b8a46a";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+    }
+
+    // Ancient serpent head
+    function drawDinoHead(x, y) {
+      ctx.fillStyle = "#d1c08a";
+      ctx.beginPath();
+      ctx.roundRect(x * grid, y * grid, grid, grid, 4);
+      ctx.fill();
+
+      // Eyes
+      ctx.fillStyle = "#000";
+      ctx.fillRect(x * grid + 5, y * grid + 5, 3, 3);
+      ctx.fillRect(x * grid + 12, y * grid + 5, 3, 3);
+    }
+
+    document.addEventListener("keydown", keyPress);
+
+    function keyPress(e) {
+      if (e.key === "ArrowUp" && dy === 0) { dx = 0; dy = -1; }
+      else if (e.key === "ArrowDown" && dy === 0) { dx = 0; dy = 1; }
+      else if (e.key === "ArrowLeft" && dx === 0) { dx = -1; dy = 0; }
+      else if (e.key === "ArrowRight" && dx === 0) { dx = 1; dy = 0; }
+    }
+
+    function gameLoop() {
+      const nextX = snake[0].x + dx;
+      const nextY = snake[0].y + dy;
+
+      // BORDER DEATH
+      if (nextX < 0 || nextX >= canvas.width / grid || nextY < 0 || nextY >= canvas.height / grid) {
+        gameOver = true;
+        return;
+      }
+
+      const head = { x: nextX, y: nextY };
+
+      snake.unshift(head);
+
+      // Food eaten
+      if (head.x === food.x && head.y === food.y) {
+        score += 10;
+        scoreText.textContent = "Score: " + score;
+        food = {
+          x: Math.floor(Math.random() * (canvas.width / grid)),
+          y: Math.floor(Math.random() * (canvas.height / grid))
+        };
+      } else {
+        snake.pop();
+      }
+
+      // Asteroid collision
+      for (let a of asteroids) {
+        if (Math.abs(a.x - head.x) < 0.5 && Math.abs(a.y - head.y) < 0.5) {
+          gameOver = true;
+          return;
+        }
+      }
+
+      if(gameOver){ drawGameOver(); return;} 
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      drawFood();
+      updateAsteroids();
+      drawAsteroids();
+
+      snake.forEach((segment, index) => {
+        if (index === 0) drawDinoHead(segment.x, segment.y);
+        else drawDinoSegment(segment.x, segment.y);
+      });
+    }
+
+    setInterval(gameLoop, 100);
+  </script>
+</body>
+</html>

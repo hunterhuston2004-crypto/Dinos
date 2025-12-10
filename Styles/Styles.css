@@ -1,0 +1,73 @@
+body{
+    background-color:lightblue;
+    font-family: Arial, Helvetica, sans-serif
+    
+}
+
+h1{
+    color:black;
+    text-align:center;
+
+}
+
+h2{
+    color: navy;
+    text-decoration: underline;
+    font-weight: bold;
+    text-align: center;
+}
+h3{
+    color: darkred;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+#pinkparagraph{
+    color:pink;
+    font-weight: bold;
+}
+.pretty{
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+.ugly{
+    font-family: Georgia, 'Times New Roman', Times, serif;
+
+}
+.header{
+    z-index: 10;
+}
+.common{
+    background-color: aqua;
+    border: 2px solid white;
+    position: absolute;
+
+}
+.left{
+    position: absolute;
+    top: 115px;
+    left: 15px;
+    width: 100px;
+    bottom: 40px;
+
+}
+.right{
+    top:115px;
+    right:25px;
+    width: 100px;
+    height: 100px;
+}
+.footer{
+    bottom: 5px;
+    height:25px;
+    left: 15px;
+    right: 25px;
+    position: fixed;
+    background-color: brown;
+    border: 2px solid white
+
+}
+.purpletext{
+    color: purple;
+}
+.redtext{
+    color:red
+}

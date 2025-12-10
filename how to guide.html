@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to Survive a Dinosaur Attack</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Anton', sans-serif;
+      background: linear-gradient(180deg, #042f1a 0%, #0a4f2c 100%);
+      color: #e5ffe5;
+    }
+
+    header {
+      backdrop-filter: blur(6px) brightness(1.2);
+      border-bottom: 2px solid rgba(255,255,255,0.15);
+      text-align: center;
+      padding: 40px 20px;
+      background: rgba(0,0,0,0.45);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.6);
+    }
+
+    h1 {
+      font-size: 4rem;
+      letter-spacing: 4px;
+      text-shadow: 3px 3px 8px rgba(0,0,0,0.7);
+      margin: 0;
+    }
+
+    .content-wrapper {
+      max-width: 1100px;
+      margin: auto;
+      padding: 40px 20px;
+      line-height: 1.6;
+      font-size: 1.3rem;
+    }
+
+    .instructions-section {
+      background: rgba(0,0,0,0.35);
+      padding: 20px 30px;
+      border-radius: 18px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    }
+
+    ul {
+      padding-left: 25px;
+    }
+
+    li {
+      margin-bottom: 12px;
+    }
+
+    .gallery {
+      animation: fadeIn 2s ease-in-out;
+      transform-style: preserve-3d;
+      margin-top: 50px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 14px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+      border: 3px solid rgba(255,255,255,0.25);
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      margin-top: 40px;
+      color: #cce8d7;
+      font-size: 1rem;
+      opacity: 0.8;
+    }
+  
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .parallax-section {
+      height: 400px;
+      background-image: url('https://images.unsplash.com/photo-1523978591478-c753949ff840?auto=format&fit=crop&w=1200&q=60');
+      background-attachment: fixed;
+      background-size: cover;
+      background-position: center;
+      border-radius: 18px;
+      margin: 60px 0;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.6);
+    }
+  </style>
+</head>
+<body>
+    <div class="page"></div>
+    <div class="content-wrapper"> Menu: <a href = "index.html">home</a></div>
+  <!-- Cinematic fullscreen rainforest video background -->
+  <video autoplay muted loop playsinline id="bg-video" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; filter: brightness(0.4) contrast(1.2);">
+    <source src="https://cdn.coverr.co/videos/coverr-moving-through-the-jungle-1080p?token=abc" type="video/mp4" />
+  </video>
+  <!-- Cinematic overlay gradient -->
+  <div style="position: fixed; top:0; left:0; width:100%; height:100%; background: radial-gradient(circle at center, rgba(0,0,0,0.3), rgba(0,0,0,0.85)); z-index:-1;"></div>
+
+<header>
+  <h1>How to Survive a Dinosaur Attack</h1>
+</header>
+
+<div class='tableauPlaceholder' id='dinoVizContainer' style='position: relative'>
+  <noscript>
+    <a href='#'>
+      <img alt='Dinosaur Population Throughout the World'
+           src='https://public.tableau.com/static/images/Di/DinosaurPopulations/DinosaurPopulationWorld/1_rss.png'
+           style='border: none' />
+    </a>
+  </noscript>
+
+  <object class='tableauViz' style='display:none;'>
+    <param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' />
+    <param name='embed_code_version' value='3' />
+    <param name='site_root' value='' />
+    
+    <!-- Replace this with your actual workbook path once published -->
+    <param name='name' value='DinosaurPopulations/DinosaurPopulationWorld' />
+    
+    <param name='tabs' value='no' />
+    <param name='toolbar' value='yes' />
+
+    <param name='static_image'
+           value='https://public.tableau.com/static/images/Di/DinosaurPopulations/DinosaurPopulationWorld/1.png' />
+
+    <param name='animate_transition' value='yes' />
+    <param name='display_static_image' value='yes' />
+    <param name='display_spinner' value='yes' />
+    <param name='display_overlay' value='yes' />
+    <param name='display_count' value='yes' />
+    <param name='language' value='en-US' />
+  </object>
+</div>
+
+<script type='text/javascript'>
+  var divElement = document.getElementById('dinoVizContainer');
+  var vizElement = divElement.getElementsByTagName('object')[0];
+  vizElement.style.width='1350px';
+  vizElement.style.height='927px';
+
+  var scriptElement = document.createElement('script');
+  scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+  vizElement.parentNode.insertBefore(scriptElement, vizElement);
+</script>
+
+<iframe src = "https://www.churchofjesuschrist.org/?lang=eng" width = "700" height="700"></iframe>
+
+<div class="content-wrapper">
+  <div class="instructions-section">
+    <p>
+      Surviving a dinosaur attack requires quick thinking, strategic decision-making,
+      and a deep understanding of prehistoric predator behavior. Whether you're facing
+      a towering Tyrannosaurus Rex or a pack of coordinated Velociraptors, your best
+      chance of survival comes from staying calm and following proven defensive steps.
+    </p>
+
+    <p>
+      The rainforest environment presents both challenges and advantages — dense
+      vegetation can help conceal your movements, but it can also harbor predators. Use
+      your surroundings wisely and remember: sound, speed, and scent all play major
+      roles in how dinosaurs identify their prey.
+    </p>
+
+    <h2>Steps to Take</h2>
+    <ul>
+      <li>Stay completely still if a predator hasn't fully detected you yet.</li>
+      <li>Move slowly behind large trees or boulders to break line of sight.</li>
+      <li>Never run in a straight line — zig-zag to confuse pursuing dinosaurs.</li>
+      <li>Use surrounding noise or terrain (like waterfalls) to mask your movement.</li>
+      <li>Climb only if necessary, but avoid weak branches and exposed positions.</li>
+      <li>Remain calm; panic leads to noise, and noise leads to becoming dinner.</li>
+    </ul>
+  </div>
+
+  <div class="parallax-section"></div>
+
+  <div class="gallery">
+    <img src="https://images.unsplash.com/photo-1587573088726-540d1a2f6c85?auto=format&fit=crop&w=800&q=60" alt="Dinosaur Jungle" />
+    <img src="https://images.unsplash.com/photo-1601758124511-6c45c0e9e9dc?auto=format&fit=crop&w=800&q=60" alt="Tropical Raptor" />
+    <img src="https://images.unsplash.com/photo-1542044801-7127fae2e323?auto=format&fit=crop&w=800&q=60" alt="Rainforest Dinosaur" />
+    <img src="https://images.unsplash.com/photo-1523978591478-c753949ff840?auto=format&fit=crop&w=800&q=60" alt="Jungle Predator" />
+  </div>
+</div>
+
+<footer>
+  © 2025 Dinosaur Survival Institute — Stay alert. Stay alive.
+</footer>
+
+</body>
+</html>
